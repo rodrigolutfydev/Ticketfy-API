@@ -41,12 +41,13 @@ public class PayoutRequestService {
     private final PayoutSettings settings;
     private final Clock clock;
     private final UserLocks userLocks;
+    private final PayoutGateway gateway;
 
     public PayoutRequestService(PayoutRepository payoutRepository, PayoutAccountRepository accountRepository,
                                 PayoutBlockRepository blockRepository, AuditService auditService,
                                 LedgerQueryRepository queries, LedgerService ledgerService,
                                 PasswordConfirmation passwordConfirmation, PayoutSettings settings, Clock clock,
-                                UserLocks userLocks) {
+                                UserLocks userLocks, PayoutGateway gateway) {
         this.payoutRepository = payoutRepository;
         this.accountRepository = accountRepository;
         this.blockRepository = blockRepository;
@@ -57,6 +58,7 @@ public class PayoutRequestService {
         this.settings = settings;
         this.clock = clock;
         this.userLocks = userLocks;
+        this.gateway = gateway;
     }
 
     @Transactional
@@ -89,6 +91,10 @@ public class PayoutRequestService {
         if (payoutRepository.existsByOrganizerIdAndStatusIn(organizer.getId(), PayoutStatus.inProgress())) {
             throw inProgress();
         }
+        var destination = account.destination();
+        if (!gateway.supportsDestination(destination)) {
+            throw new ProblemException(ProblemType.PIX_KEY_NOT_FOUND, "The payout provider requires a Pix key matching the account document");
+        }
         var available = queries.findBalance(organizer.getId(), now.minus(settings.releaseDelay())).available();
         if (available.signum() < 0) {
             throw new ProblemException(ProblemType.NEGATIVE_AVAILABLE_BALANCE,
@@ -114,7 +120,7 @@ public class PayoutRequestService {
         var status = reviewReasons.isEmpty() ? PayoutStatus.REQUESTED : PayoutStatus.UNDER_REVIEW;
 
         var payout = payoutRepository.saveAndFlush(
-                new Payout(organizer.getId(), amount, idempotencyKey, account.destination(), status, now));
+                new Payout(organizer.getId(), amount, idempotencyKey, destination, status, now));
         ledgerService.recordPayoutDebit(payout);
         auditService.record(AuditAction.PAYOUT_REQUESTED, AuditTargetType.PAYOUT, payout.getId(),
                 Map.of("organizerId", organizer.getId(), "amount", amount, "status", status));

@@ -177,7 +177,7 @@ Variáveis de ambiente lidas pela aplicação:
 | `DATA_EXPORT_WINDOW_HOURS` | `24` | Janela do limite de exportações |
 | `PLATFORM_FEE_PERCENT` | `5` | Taxa da plataforma sobre o valor pago, de 0 a 100 com até 2 casas |
 | `PAYOUT_RELEASE_DELAY_DAYS` | `2` | Dias depois do fim do evento até o crédito ficar disponível |
-| `PAYOUT_MIN_AMOUNT` | `20.00` | Valor mínimo de saque |
+| `PAYOUT_MIN_AMOUNT` | `10.00` | Valor mínimo de saque |
 | `PAYOUT_KEY_CHANGE_COOLDOWN_HOURS` | `48` | Bloqueio de saques depois de trocar a chave Pix |
 | `PAYOUT_STUCK_AFTER_MINUTES` | `10` | Tempo em processamento depois do qual a rotina reconsulta o saque |
 | `PAYOUT_REVIEW_THRESHOLD` | `5000.00` | Saques acima deste valor passam por análise |

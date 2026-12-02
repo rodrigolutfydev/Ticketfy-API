@@ -1,5 +1,6 @@
 package com.lutfy.ticketfy.payout.withdrawal;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -7,6 +8,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
+@ConditionalOnProperty(name = "ticketfy.payout.gateway", havingValue = "simulated", matchIfMissing = true)
 public class SimulatedPayoutGateway implements PayoutGateway {
 
     private final Map<String, TransferResult> transfers = new ConcurrentHashMap<>();

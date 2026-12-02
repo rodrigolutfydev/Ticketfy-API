@@ -71,7 +71,7 @@ class PayoutRequestIntegrationTest extends PayoutTestBase {
     void onlyOnePayoutInProgress() throws Exception {
         releasedSales(organizer, "100.00");
         registerAccountWithPayoutHistory(organizer);
-        requestPayout(organizer, "20.00", PASSWORD, null).andExpect(status().isCreated());
+        requestPayout(organizer, "10.00", PASSWORD, null).andExpect(status().isCreated());
 
         requestPayout(organizer, "20.00", PASSWORD, null)
                 .andExpect(status().isConflict())
@@ -101,10 +101,10 @@ class PayoutRequestIntegrationTest extends PayoutTestBase {
         releasedSales(organizer, "100.00");
         registerAccountWithPayoutHistory(organizer);
 
-        requestPayout(organizer, "19.99", PASSWORD, null)
+        requestPayout(organizer, "9.99", PASSWORD, null)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.type").value(PROBLEMS + "payout-below-minimum"))
-                .andExpect(jsonPath("$.minAmount").value(20.00));
+                .andExpect(jsonPath("$.minAmount").value(10.00));
         requestPayout(organizer, "95.01", PASSWORD, null)
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.type").value(PROBLEMS + "payout-exceeds-available"));
@@ -162,7 +162,7 @@ class PayoutRequestIntegrationTest extends PayoutTestBase {
         assertThat(balance.get("available").decimalValue()).isEqualByComparingTo("102.50");
         assertThat(balance.get("inPayout").decimalValue()).isEqualByComparingTo("40.00");
         assertThat(balance.get("total").decimalValue()).isEqualByComparingTo("102.50");
-        assertThat(balance.get("minPayoutAmount").decimalValue()).isEqualByComparingTo("20.00");
+        assertThat(balance.get("minPayoutAmount").decimalValue()).isEqualByComparingTo("10.00");
         mockMvc.perform(get("/organizer/ledger").header("Authorization", bearer(organizer)))
                 .andExpect(jsonPath("$.content[0].type").value("PAYOUT_DEBIT"))
                 .andExpect(jsonPath("$.content[0].amount").value(-40.00))
