@@ -11,6 +11,10 @@ public interface PayoutGateway {
 
     Optional<String> lookupPixKeyHolder(PixKeyLookup lookup);
 
+    default boolean supportsDestination(PayoutDestination destination) {
+        return true;
+    }
+
     TransferResult transfer(TransferRequest request);
 
     Optional<TransferResult> findTransfer(String idempotencyKey);

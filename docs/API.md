@@ -1384,7 +1384,7 @@ Regras do saque:
 
 - **Estados:** `UNDER_REVIEW` → `REQUESTED` → `PROCESSING` → `PAID` ou `FAILED`. Fora desse caminho, o saque pode terminar `CANCELLED` (pelo organizador) ou `REJECTED` (pela análise).
 - **Análise:** o primeiro saque e saques acima de R$ 5.000,00 passam por análise.
-- **Valores:** o mínimo é R$ 20,00, e só existe um saque em andamento por vez.
+- **Valores:** o mínimo padrão é R$ 10,00, e só existe um saque em andamento por vez.
 
 ### Administração
 
