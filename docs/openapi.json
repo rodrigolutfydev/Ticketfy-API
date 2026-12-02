@@ -9365,7 +9365,7 @@
         "tags" : [ "Organizador e financeiro" ]
       },
       "post" : {
-        "description" : "**Papel exigido:** `ORGANIZER`.\n\nSaca do saldo disponível para a chave Pix cadastrada, com confirmação de senha. Mínimo de R$ 20,00 e um saque em andamento por vez. O primeiro saque e os acima de R$ 5.000,00 passam pela análise de um ADMIN (`UNDER_REVIEW`).",
+        "description" : "**Papel exigido:** `ORGANIZER`.\n\nSaca do saldo disponível para a chave Pix cadastrada, com confirmação de senha. Mínimo de R$ 10,00 e um saque em andamento por vez. O primeiro saque e os acima de R$ 5.000,00 passam pela análise de um ADMIN (`UNDER_REVIEW`).",
         "operationId" : "requestPayout",
         "parameters" : [ {
           "description" : "Opcional. Repetir a chave devolve o mesmo saque (1 a 100 caracteres).",

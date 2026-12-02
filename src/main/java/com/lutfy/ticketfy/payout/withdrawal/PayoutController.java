@@ -44,7 +44,7 @@ public class PayoutController {
     @PostMapping("/payouts")
     @Operation(summary = "Pedir saque",
             description = "Saca do saldo disponível para a chave Pix cadastrada, com confirmação de senha. Mínimo "
-                    + "de R$ 20,00 e um saque em andamento por vez. O primeiro saque e os acima de R$ 5.000,00 "
+                    + "de R$ 10,00 e um saque em andamento por vez. O primeiro saque e os acima de R$ 5.000,00 "
                     + "passam pela análise de um ADMIN (`UNDER_REVIEW`).")
     @ApiResponse(responseCode = "201", description = "Saque pedido, ou o mesmo saque de antes quando a "
             + "`Idempotency-Key` se repete.")
