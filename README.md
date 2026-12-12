@@ -240,4 +240,4 @@ Contato: [lunamaximiano5@gmail.com](mailto:lunamaximiano5@gmail.com)  · GitHub:
 
 5-	Luna :   Testes e qualidade =	JUnit, Testcontainers (PostgreSQL real), JaCoCo com cobertura mínima, Vitest no front. CI no GitHub Actions, CodeQL e Dependabot.     
 
-6-	Brenno :	 Requisitos e documentação =	Documento de Visão, Requisitos, Caso de Uso UC01 e Diagrama de Classes. README em português e inglês, referência da API (API.md), Swagger/OpenAPI e Roadmap.
+6-	Brenno :	 Documento de Visão, Requisitos, Caso de Uso UC01, Caso de Uso UC02 e Diagrama de Classes. README em português e inglês, referência da API (API.md), Swagger/OpenAPI e Roadmap.
