@@ -206,9 +206,9 @@ Arquivos gerados a partir do código a cada build e conferidos no CI:
 | [01 - Documento de Visão](docs/01%20-%20Documento%20de%20Vis%C3%A3o.md) | Problema, objetivos, público-alvo e escopo |
 | [02 - Documento de Requisitos](docs/02%20-%20Documento%20de%20Requisitos.md) | Requisitos funcionais e não funcionais, regras de negócio e rastreabilidade |
 | [03 - Caso de Uso UC01](docs/03%20-%20Caso%20de%20Uso%20UC01%20-%20Compra%20de%20Ingresso.md) | Compra de ingresso: fluxo principal, alternativos e de exceção |
-| [06 - Autenticar Usuario](docs/06%20-%20Autenticar%20Usuario.md) | Autenticação de usuário: fluxo principal, alternativos e exceções |
 | [04 - Diagrama de Classes de Domínio](docs/04%20-%20Diagrama%20de%20Classes%20de%20Dom%C3%ADnio.md) | Classes, atributos, enums e cardinalidades |
 | [05 - Documento de Arquitetura](docs/05%20-%20Documento%20de%20Arquitetura.md) | Camadas, fluxo de uma requisição, segurança, observabilidade, persistência, decisões arquiteturais e limitações |
+| [06 - Autenticar Usuario](docs/06%20-%20Autenticar%20Usuario.md) | Autenticação de usuário: fluxo principal, alternativos e exceções |
 
 ### 8.4 Projeto
 
