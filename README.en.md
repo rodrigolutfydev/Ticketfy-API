@@ -211,6 +211,7 @@ Files generated from the code on every build and checked in CI:
 | [03 - Use Case UC01](docs/03%20-%20Caso%20de%20Uso%20UC01%20-%20Compra%20de%20Ingresso.md) | Ticket purchase: main, alternative and exception flows |
 | [04 - Domain Class Diagram](docs/04%20-%20Diagrama%20de%20Classes%20de%20Dom%C3%ADnio.md) | Classes, attributes, enums and cardinalities |
 | [05 - Architecture Document](docs/05%20-%20Documento%20de%20Arquitetura.md) | Layers, request flow, security, observability, persistence, architectural decisions and limitations |
+| [06 - Data Model](docs/06%20-%20Modelo%20de%20Dados.md) | Tables by domain, entity-relationship diagram, database rules, locks and indexes (in Portuguese) |
 
 ### 8.4 Project
 

@@ -15,7 +15,7 @@ Esta documentação descreve a arquitetura com base no código do repositório d
 | Spring Web | Exposição da API REST | Em uso |
 | Spring Data JPA / Hibernate 7 | Mapeamento objeto-relacional e repositórios | Em uso |
 | PostgreSQL 16 | Banco de dados relacional (Neon em produção) | Em uso |
-| Flyway | Versionamento do esquema do banco | Em uso (V1 a V21) |
+| Flyway | Versionamento do esquema do banco | Em uso (V1 a V29) |
 | Spring Security | Autenticação e autorização | Em uso |
 | BCrypt | Hash de senhas | Em uso |
 | java-jwt (Auth0) | Geração e validação dos access tokens JWT | Em uso |
@@ -389,7 +389,7 @@ As entidades são mapeadas com anotações JPA (`@Entity`, `@Table`, `@Id`, `@En
 
 ### Migrations
 
-O Flyway executa as migrations na inicialização da aplicação, em ordem de versão. Hoje existem as versões V1 a V21, sem a V7: de `V1__create-table-users.sql`, que cria a tabela `users` com e-mail único, a `V21__add_account_deletion.sql`. Cada novo domínio ou mudança ganha sua migration, e uma migration já aplicada nunca é editada: correções entram em uma nova versão. Regras que precisam valer mesmo fora da aplicação ficam no banco: CHECKs de status e valores, índices únicos parciais (um pagamento aprovado por pedido, um saque em andamento por organizador) e triggers que tornam append-only o extrato, as transferências e a auditoria.
+O Flyway executa as migrations na inicialização da aplicação, em ordem de versão. Hoje existem as versões V1 a V29, sem a V7: de `V1__create-table-users.sql`, que cria a tabela `users` com e-mail único, a `V29__add_missing_foreign_key_indexes.sql`, que completou os índices das chaves estrangeiras (o PostgreSQL não cria esses índices sozinho). As tabelas, o diagrama entidade-relacionamento e as travas estão no [06 - Modelo de Dados](06%20-%20Modelo%20de%20Dados.md). Cada novo domínio ou mudança ganha sua migration, e uma migration já aplicada nunca é editada: correções entram em uma nova versão. Regras que precisam valer mesmo fora da aplicação ficam no banco: CHECKs de status e valores, índices únicos parciais (um pagamento aprovado por pedido, um saque em andamento por organizador) e triggers que tornam append-only o extrato, as transferências e a auditoria.
 
 ### Repositories
 
@@ -443,7 +443,7 @@ src/
 │   │   └── ApiApplication
 │   └── resources/
 │       ├── application.properties, application-dev.properties, application-prod.properties
-│       └── db/migration/     V1 a V27 (não há V7)
+│       └── db/migration/     V1 a V29 (não há V7)
 └── test/
     └── java/com/lutfy/ticketfy/   mesma estrutura de pacotes do main
 docker-compose.yml
